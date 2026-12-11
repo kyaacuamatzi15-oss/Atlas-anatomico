@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portada Sistema muscular</title>
+
+<style>
+:root{
+  --bg:#fbf8fd;
+  --surface:#fff;
+  --surface2:#f7f0fb;
+  --lav:#eee2f7;
+  --purple:#79549a;
+  --purple-dark:#56366f;
+  --pink:#e9c9df;
+  --text:#393142;
+  --muted:#817789;
+  --line:#eee5f2;
+  --shadow:0 14px 34px rgba(89,58,112,.09);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top left,#f3e7fa 0%,var(--bg) 48%,#fdf6fa 100%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 20px;
+}
+
+.wrapper{
+  width:100%;
+  max-width:1120px;
+}
+
+.portada{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+
+/* IMAGEN MÁS PEQUEÑA */
+
+.imagen{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  width:100%;
+  max-width:380px;
+  min-height:280px;
+  margin:auto;
+  background:linear-gradient(135deg,#f1e5f7,#f9eaf2);
+  border:1px solid #eadcf1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.imagen img{
+  width:100%;
+  height:280px;
+  min-height:280px;
+  object-fit:cover;
+  display:none;
+}
+
+.imagen.has-img img{
+  display:block;
+}
+
+.imagen.has-img .img-fallback{
+  display:none;
+}
+
+.img-fallback{
+  padding:24px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55;
+}
+
+.img-fallback strong{
+  display:block;
+  color:var(--purple-dark);
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+/* TEXTO */
+
+.eyebrow{
+  display:inline-block;
+  background:var(--surface2);
+  color:var(--purple);
+  border:1px solid #e4d3ee;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.contenido h1{
+  font-size:clamp(30px,4.2vw,44px);
+  line-height:1.12;
+  color:var(--purple-dark);
+  margin-bottom:10px;
+}
+
+.contenido h1 span{
+  color:var(--purple);
+}
+
+.subtitulo{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#a17ab7;
+  margin-bottom:12px;
+}
+
+.descripcion{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+/* ETIQUETAS */
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:24px;
+}
+
+.chip{
+  background:var(--surface2);
+  color:var(--purple-dark);
+  border:1px solid #e7d8f0;
+  padding:7px 12px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:500;
+}
+
+/* BOTÓN */
+
+.acciones{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.boton{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  background:var(--purple);
+  color:#fff;
+  font-weight:500;
+  font-size:14px;
+  padding:13px 24px;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(121,84,154,.25);
+  transition:.2s ease;
+}
+
+.boton:hover{
+  background:var(--purple-dark);
+  transform:translateY(-1px);
+}
+
+.nota-archivo{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:860px){
+
+  .portada{
+    grid-template-columns:1fr;
+    padding:22px;
+    border-radius:22px;
+  }
+
+  .imagen{
+    max-width:320px;
+    min-height:240px;
+  }
+
+  .imagen img{
+    height:240px;
+    min-height:240px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <main class="portada">
+
+    <div class="imagen" id="portadaMedia">
+
+      <img src="img/Fondo1.jpg"
+           alt="Sistema muscular"
+           onload="this.parentElement.classList.add('has-img')"
+           onerror="this.style.display='none';this.parentElement.classList.remove('has-img')">
+
+      <div class="img-fallback">
+        <strong>Imagen de portada · Sistema muscular</strong>
+        <div>Coloca tu archivo en img/Fondo1.jpg</div>
+      </div>
+
+    </div>
+
+    <div class="contenido">
+
+      <span class="eyebrow">Fisiología</span>
+
+      <h1>Sistema <span>Muscular</span></h1>
+
+      <div class="subtitulo">
+        Proyecto final · Anatomía y fortalecimiento
+      </div>
+
+      <p class="descripcion">
+        Explora los movimientos articulares, los músculos implicados
+        y los ejercicios de fortalecimiento organizados por regiones anatómicas.
+      </p>
+
+      <div class="chips">
+        <span class="chip">Cuello</span>
+        <span class="chip">Miembro superior</span>
+        <span class="chip">Miembro inferior</span>
+      </div>
+
+      <div class="acciones">
+        <a href="Inicio.html" class="boton">
+          COMENZAR
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
